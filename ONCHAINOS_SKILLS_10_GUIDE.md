@@ -1,37 +1,34 @@
-# OnchainOS 10 Skills 功能与使用说明（精确到每个命令）
+# OnchainOS 10 Skills Guide / OnchainOS 10 个技能使用指南
 
-> 生成基准：`onchainos 2.0.0`（本机 `--help` 实测）  
-> 覆盖范围：10 个 OKX skills
+> Baseline / 基线：`onchainos 2.0.0` local CLI help output / 本机 CLI `--help` 输出
 
-## 1. Skills 总览
+## 1. Skill Overview / 技能概览
 
-| Skill | 对应模块 | 核心用途 |
-|---|---|---|
-| `okx-agentic-wallet` | `wallet` | 登录、账户、余额、转账、合约调用、历史 |
-| `okx-audit-log` | 日志文件规范 | 导出/定位审计日志，不做链上操作 |
-| `okx-dex-market` | `market` | 价格、K线、钱包 PnL |
-| `okx-dex-signal` | `signal` | Smart Money/KOL/Whale 信号 |
-| `okx-dex-swap` | `swap` | 报价、授权、换币交易数据 |
-| `okx-dex-token` | `token` | 代币搜索、详情、持仓分布、交易流 |
-| `okx-dex-trenches` | `memepump` | Meme/Pump 新币扫描与开发者分析 |
-| `okx-onchain-gateway` | `gateway` | Gas、模拟、广播、订单追踪 |
-| `okx-security` | `security` | 代币/交易/签名/DApp 安全扫描 |
-| `okx-wallet-portfolio` | `portfolio` | 指定地址资产总览与余额 |
+| Skill | Module | EN Purpose | 中文用途 |
+|---|---|---|---|
+| `okx-agentic-wallet` | `wallet` | Auth, accounts, balances, transfers, contract calls | 登录、账户、余额、转账、合约调用 |
+| `okx-audit-log` | audit docs | Audit log path/format guidance | 审计日志路径与格式说明 |
+| `okx-dex-market` | `market` | Price, K-line, wallet PnL | 价格、K线、地址盈亏 |
+| `okx-dex-signal` | `signal` | Smart money/KOL/whale signals | 大户/KOL/聪明钱信号 |
+| `okx-dex-swap` | `swap` | Quote/approve/swap flow | 报价、授权、兑换流程 |
+| `okx-dex-token` | `token` | Token discovery and analytics | 代币发现与数据分析 |
+| `okx-dex-trenches` | `memepump` | Meme/pump scanning and dev analysis | Meme 新币扫描与开发者分析 |
+| `okx-onchain-gateway` | `gateway` | Gas/simulate/broadcast/orders | Gas、模拟、广播、订单追踪 |
+| `okx-security` | `security` | Token/tx/signature/dapp risk scan | 代币/交易/签名/DApp 风险扫描 |
+| `okx-wallet-portfolio` | `portfolio` | Address-level portfolio/balances | 地址资产总览与余额 |
 
----
+## 2. Auth / 登录与鉴权
 
-## 2. 登录与鉴权
-
-### 2.1 邮箱 OTP 登录（常用）
+### 2.1 Email OTP / 邮箱验证码登录
 
 ```bash
-onchainos wallet login 你的邮箱 --locale zh-CN
-onchainos wallet verify 6位验证码
+onchainos wallet login <email> --locale zh-CN
+onchainos wallet verify <otp>
 ```
 
-### 2.2 AK（API Key）登录（高频推荐）
+### 2.2 AK Login (API Key) / AK 登录（API Key）
 
-需要同时配置 3 个环境变量：
+Required env vars / 需要同时配置：
 
 - `OKX_API_KEY`
 - `OKX_SECRET_KEY`
@@ -44,143 +41,64 @@ export OKX_PASSPHRASE="..."
 onchainos wallet login --force
 ```
 
----
+## 3. Practical Usage by Skill / 按技能的实践用法
 
-## 3. 每个 Skill 的功能与使用说明
+### 3.1 `okx-agentic-wallet`
+- EN: wallet auth, addresses, balance, send, contract-call, history.
+- 中文：钱包登录、地址、余额、转账、合约调用、历史。
+- Common flow / 常用流程：
+1. `onchainos wallet login` + `onchainos wallet verify`
+2. `onchainos wallet addresses`
+3. `onchainos wallet balance`
+4. `onchainos wallet send`
+5. `onchainos wallet contract-call`
 
-## 3.1 `okx-agentic-wallet`
+### 3.2 `okx-audit-log`
+- EN: provides audit log location/format, no on-chain execution.
+- 中文：仅提供审计日志路径和格式，不执行链上命令。
+- Path / 路径：`~/.onchainos/audit.jsonl` (or `$ONCHAINOS_HOME/audit.jsonl`)
 
-### 负责什么
-- 钱包登录、账户切换、地址查询
-- 余额查询、转账、合约调用
-- 交易历史查询
+### 3.3 `okx-dex-market`
+- EN: token prices, K-lines, and portfolio PnL.
+- 中文：代币价格、K线和钱包盈亏。
+- Common flow / 常用流程：`market price` -> `market kline` -> `market portfolio-overview`
 
-### 常用流程
-1. 登录：`wallet login` + `wallet verify`
-2. 看地址：`wallet addresses`
-3. 看余额：`wallet balance`
-4. 转账：`wallet send`
-5. 合约交互：`wallet contract-call`
+### 3.4 `okx-dex-signal`
+- EN: smart money/KOL/whale buy-side signals.
+- 中文：聪明钱/KOL/巨鲸买入信号。
+- Common flow / 常用流程：`signal chains` -> `signal list --chain <chain>`
 
-### 示例
-```bash
-onchainos wallet status
-onchainos wallet balance
-onchainos wallet send --amount 0.01 --receipt 0xabc... --chain 196
-```
+### 3.5 `okx-dex-swap`
+- EN: quote + approve + swap tx building.
+- 中文：报价 + 授权 + 兑换交易数据生成。
+- Common flow / 常用流程：`swap quote` -> `swap approve` (if needed) -> `swap swap` -> `wallet contract-call`
 
-## 3.2 `okx-audit-log`
+### 3.6 `okx-dex-token`
+- EN: search/info/holders/liquidity/trades.
+- 中文：搜索、信息、持仓分布、流动性、交易流。
+- Common flow / 常用流程：`token search` -> `token info` -> `token advanced-info` + `token holders`
 
-### 负责什么
-- 仅提供审计日志路径和格式说明
-- 不执行链上命令
+### 3.7 `okx-dex-trenches`
+- EN: meme launch scans + developer intelligence.
+- 中文：Meme 新盘扫描 + 开发者分析。
+- Common flow / 常用流程：`memepump tokens` -> `token-details` -> `token-dev-info`/`token-bundle-info`/`aped-wallet`
 
-### 关键说明
-- 日志路径：`~/.onchainos/audit.jsonl`
-- 若设置了 `ONCHAINOS_HOME`：`$ONCHAINOS_HOME/audit.jsonl`
-- 格式：JSON Lines（每行一条）
-- 轮转：最多 10000 行，保留设备头 + 最近 5000 条
+### 3.8 `okx-onchain-gateway`
+- EN: gas, simulation, broadcasting, status tracking.
+- 中文：Gas、模拟、广播、状态追踪。
+- Common flow / 常用流程：`gateway gas` -> `gateway simulate` -> `gateway broadcast` -> `gateway orders`
 
-## 3.3 `okx-dex-market`
+### 3.9 `okx-security`
+- EN: security checks before buy/click/sign.
+- 中文：买币前、点链接前、签名前的安全检查。
+- Common flow / 常用流程：`security token-scan` / `security dapp-scan` / `security sig-scan`
 
-### 负责什么
-- 单币/批量价格
-- K 线
-- 钱包 PnL 概览与历史
+### 3.10 `okx-wallet-portfolio`
+- EN: address-level valuation and balance views.
+- 中文：地址级总资产与余额视图。
+- Common flow / 常用流程：`portfolio chains` -> `portfolio total-value` -> `portfolio all-balances`
 
-### 常用流程
-1. 先看价格：`market price`
-2. 再看趋势：`market kline`
-3. 地址盈亏：`market portfolio-overview`
-
-## 3.4 `okx-dex-signal`
-
-### 负责什么
-- 追踪 smart money / KOL / whale 买入信号
-
-### 常用流程
-1. 查支持链：`signal chains`
-2. 拉最新信号：`signal list --chain ...`
-
-## 3.5 `okx-dex-swap`
-
-### 负责什么
-- 获取 swap 报价
-- 生成 approve 数据
-- 生成 swap 交易数据（再配合 `wallet contract-call` 广播）
-
-### 常用流程（EVM）
-1. `swap quote`
-2. （非原生币卖出时）`swap approve`
-3. `swap swap`
-4. `wallet contract-call`
-
-## 3.6 `okx-dex-token`
-
-### 负责什么
-- 搜索 token
-- 查 token 基础信息/高级信息/交易流/持仓结构
-
-### 常用流程
-1. 搜索：`token search`
-2. 基础信息：`token info`
-3. 风险与结构：`token advanced-info` + `token holders`
-
-## 3.7 `okx-dex-trenches`
-
-### 负责什么
-- Meme/Pump 新币扫描
-- 开发者背景、bundler/sniper、同车钱包
-
-### 常用流程
-1. 查支持链：`memepump chains`
-2. 扫新币：`memepump tokens --stage NEW`
-3. 深入分析：`token-dev-info` / `token-bundle-info` / `aped-wallet`
-
-## 3.8 `okx-onchain-gateway`
-
-### 负责什么
-- Gas 查询、gas limit 估算
-- 交易模拟
-- 广播签名交易
-- 订单跟踪
-
-### 常用流程
-1. `gateway gas`
-2. `gateway simulate`
-3. `gateway broadcast`
-4. `gateway orders`
-
-## 3.9 `okx-security`
-
-### 负责什么
-- 代币风险扫描（honeypot 等）
-- DApp 域名安全
-- 交易预执行安全
-- 授权检查
-- 签名安全
-
-### 常用流程
-1. 买币前：`security token-scan`
-2. 点链接前：`security dapp-scan`
-3. 签名前：`security sig-scan`
-
-## 3.10 `okx-wallet-portfolio`
-
-### 负责什么
-- 指定地址资产总值
-- 全量 token 余额
-- 指定 token 余额
-
-### 常用流程
-1. 查链：`portfolio chains`
-2. 查总资产：`portfolio total-value`
-3. 查全量余额：`portfolio all-balances`
-
----
-
-## 4. 全量命令清单（60 条，逐条精确 Usage）
-
+## 4. Full Command Catalog (60) / 全量命令清单（60 条）
 | Command | Description | Usage |
 |---|---|---|
 | `onchainos wallet login` | Start login flow — sends OTP to email, or AK login if no email provided | `onchainos wallet login [OPTIONS] [EMAIL]` |

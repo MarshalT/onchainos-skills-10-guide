@@ -1,23 +1,39 @@
-# OnchainOS Skills 10 Guide
+# OnchainOS Skills 10 Guide / OnchainOS 十大 Skills 指南
 
-A practical, open-source handbook for the **10 official OKX OnchainOS skills**.
+A practical open-source handbook for the 10 official OKX OnchainOS skills.  
+面向 OKX OnchainOS 官方 10 个技能的开源实战手册。
 
-This repository provides:
+## Repository Scope / 仓库范围
 
-- A skill-level overview (boundaries, use cases, workflow)
-- A command-level reference (precise CLI usages)
-- A raw `--help` snapshot generated from local CLI for auditability
+This repository provides:  
+本仓库提供：
 
-## What is Included
+- Skill-level overview: boundaries, use cases, and workflows  
+  Skill 级别概览：边界、使用场景、工作流
+- Command-level reference with precise CLI usage  
+  命令级参考：精确 CLI 用法
+- Raw `--help` snapshots for auditability  
+  可审计的原始 `--help` 快照
 
-- `ONCHAINOS_SKILLS_10_GUIDE.md`
-  - Human-friendly guide for all 10 skills
-  - Skill responsibilities, common workflows, and command index
-- `ONCHAINOS_COMMANDS_HELP_RAW.txt`
-  - Raw output of `onchainos <module> <command> --help`
-  - Useful for exact flags/arguments verification
+## Included Files / 文件说明
 
-## Covered Skills
+- `ONCHAINOS_SKILLS_10_GUIDE.md`  
+  Bilingual guide for all 10 skills, with workflows and command index.  
+  10 个技能的中英双语总指南，含工作流与命令索引。
+
+- `ONCHAINOS_COMMANDS_HELP_RAW.txt`  
+  Raw CLI help dump from local machine.  
+  本地导出的 CLI 原始帮助文本。
+
+- `docs/ONCHAINOS_COMMANDS_HELP_RAW.txt`  
+  Synced copy for docs directory.  
+  `docs/` 目录下的同步副本。
+
+- `scripts/dump_onchainos_help.sh`  
+  Regeneration script for full help export.  
+  一键重新导出完整帮助文本的脚本。
+
+## Covered Skills / 覆盖技能
 
 1. `okx-agentic-wallet`
 2. `okx-audit-log`
@@ -30,40 +46,46 @@ This repository provides:
 9. `okx-security`
 10. `okx-wallet-portfolio`
 
-## Source Baseline
+## Baseline / 基线版本
 
-- CLI version used for extraction: **onchainos 2.0.0**
-- Extraction method: local `--help` command dumps from each module/subcommand
+- CLI version used: `onchainos 2.0.0`  
+  使用的 CLI 版本：`onchainos 2.0.0`
+- Data source: local `onchainos ... --help` outputs  
+  数据来源：本机 `onchainos ... --help` 输出
 
-## Quick Start
+## Quick Start / 快速开始
 
 ```bash
-# read guide
+# Read guide / 阅读指南
 cat ONCHAINOS_SKILLS_10_GUIDE.md
 
-# search a command
+# Search commands / 搜索命令
 rg "onchainos swap" ONCHAINOS_SKILLS_10_GUIDE.md
 
-# inspect raw help
+# Inspect raw help / 查看原始帮助
 rg "onchainos wallet contract-call" ONCHAINOS_COMMANDS_HELP_RAW.txt
 ```
 
-## Regenerate (Optional)
-
-If your local `onchainos` version changes, re-export help and refresh docs:
+## Regenerate / 重新生成
 
 ```bash
-# 1) export all help outputs
 bash scripts/dump_onchainos_help.sh
-
-# 2) review output under docs/
 ```
 
-## Notes
+Then sync:  
+然后同步：
 
-- `okx-audit-log` is a documentation-style skill and does not expose on-chain CLI subcommands.
-- This repo is documentation-only; it does not execute trades or transactions.
+```bash
+cp docs/ONCHAINOS_COMMANDS_HELP_RAW.txt ONCHAINOS_COMMANDS_HELP_RAW.txt
+```
 
-## License
+## Notes / 备注
+
+- `okx-audit-log` is a documentation-style skill and does not expose on-chain subcommands.  
+  `okx-audit-log` 是文档型技能，不提供链上子命令。
+- This repository is documentation-only.  
+  本仓库仅提供文档，不直接执行交易。
+
+## License / 许可证
 
 MIT

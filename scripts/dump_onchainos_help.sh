@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# EN: Export all module/subcommand help into docs file.
+# 中文：导出所有模块/子命令帮助到 docs 文件。
 OUT="docs/ONCHAINOS_COMMANDS_HELP_RAW.txt"
 : > "$OUT"
 

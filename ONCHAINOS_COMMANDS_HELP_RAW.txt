@@ -1,3 +1,15 @@
+# EN
+Raw CLI help dump generated from local `onchainos 2.0.0`.
+This file preserves the original command help text exactly for auditing.
+
+# 中文
+本文件为本地 `onchainos 2.0.0` 导出的原始帮助文本。
+该文件保留命令帮助原文，用于审计与精确参数核对。
+
+# Note / 说明
+- Main language in this raw file is English by design.
+- 原始帮助内容以英文为主，这是 CLI 原文格式。
+
 \n## onchainos wallet --help
 Agentic wallet: login, verify, create, switch, status, logout, balance
 

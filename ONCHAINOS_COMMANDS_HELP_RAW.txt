@@ -1,0 +1,1098 @@
+\n## onchainos wallet --help
+Agentic wallet: login, verify, create, switch, status, logout, balance
+
+Usage: onchainos wallet [OPTIONS] <COMMAND>
+
+Commands:
+  login          Start login flow — sends OTP to email, or AK login if no email provided
+  verify         Verify OTP code from email
+  add            Add a new wallet account
+  switch         Switch active account
+  status         Show current wallet status
+  addresses      Show wallet addresses grouped by chain category (XLayer, EVM, Solana)
+  logout         Logout and clear all stored credentials
+  chains         List all supported chains (cached locally, refreshes every 10 minutes)
+  balance        Query wallet balances
+  send           Send a transaction (native or token transfer)
+  history        Query transaction history or detail
+  contract-call  Call a smart contract (EVM inputData or SOL unsigned tx)
+  help           Print this message or the help of the given subcommand(s)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos wallet login --help
+Start login flow — sends OTP to email, or AK login if no email provided
+
+Usage: onchainos wallet login [OPTIONS] [EMAIL]
+
+Arguments:
+  [EMAIL]  Email address to receive OTP (optional — omit for AK login)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --locale <LOCALE>      Locale (e.g. "en-US", "zh-CN"). Optional
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+      --force                Force re-login, skip API Key switch confirmation
+  -h, --help                 Print help
+\n### onchainos wallet verify --help
+Verify OTP code from email
+
+Usage: onchainos wallet verify [OPTIONS] <OTP>
+
+Arguments:
+  <OTP>  One-time password received via email
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos wallet add --help
+Add a new wallet account
+
+Usage: onchainos wallet add [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos wallet switch --help
+Switch active account
+
+Usage: onchainos wallet switch [OPTIONS] <ACCOUNT_ID>
+
+Arguments:
+  <ACCOUNT_ID>  Account ID to switch to
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos wallet status --help
+Show current wallet status
+
+Usage: onchainos wallet status [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos wallet addresses --help
+Show wallet addresses grouped by chain category (XLayer, EVM, Solana)
+
+Usage: onchainos wallet addresses [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Filter by chain ID (e.g. "1" for Ethereum, "501" for Solana, "196" for XLayer)
+  -h, --help                 Print help
+\n### onchainos wallet logout --help
+Logout and clear all stored credentials
+
+Usage: onchainos wallet logout [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos wallet chains --help
+List all supported chains (cached locally, refreshes every 10 minutes)
+
+Usage: onchainos wallet chains [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos wallet balance --help
+Query wallet balances
+
+Usage: onchainos wallet balance [OPTIONS]
+
+Options:
+      --all                            Query all accounts' assets (uses accountId list)
+      --base-url <BASE_URL>            Backend service URL (overrides config)
+      --chain <CHAIN>                  Filter by chain ID (e.g. "1" for Ethereum, "501" for Solana, "196" for XLayer)
+      --token-address <TOKEN_ADDRESS>  Filter by token contract address. Requires --chain
+      --force                          Force refresh: bypass all caches and re-fetch wallet accounts + balances from the API. Use when the user explicitly asks to refresh/sync/update their wallet data
+  -h, --help                           Print help
+\n### onchainos wallet send --help
+Send a transaction (native or token transfer)
+
+Usage: onchainos wallet send [OPTIONS] --amount <AMOUNT> --receipt <RECEIPT> --chain <CHAIN>
+
+Options:
+      --amount <AMOUNT>
+          Amount to send (e.g. "0.01")
+      --base-url <BASE_URL>
+          Backend service URL (overrides config)
+      --receipt <RECEIPT>
+          Recipient address
+      --chain <CHAIN>
+          Chain ID (e.g. "1" for Ethereum, "501" for Solana, "56" for BSC)
+      --from <FROM>
+          Sender address (optional — defaults to selectedAccountId)
+      --contract-token <CONTRACT_TOKEN>
+          Contract token address (optional — for ERC-20 / SPL token transfers)
+  -h, --help
+          Print help
+\n### onchainos wallet history --help
+Query transaction history or detail
+
+Usage: onchainos wallet history [OPTIONS]
+
+Options:
+      --account-id <ACCOUNT_ID>  Account ID (defaults to current selectedAccountId)
+      --base-url <BASE_URL>      Backend service URL (overrides config)
+      --chain <CHAIN>            Chain ID (e.g. "1" for Ethereum, "501" for Solana). Resolved to chainIndex internally
+      --address <ADDRESS>        Address (required when --tx-hash is present for detail query)
+      --begin <BEGIN>            Start time filter (ms timestamp)
+      --end <END>                End time filter (ms timestamp)
+      --page-num <PAGE_NUM>      Page cursor
+      --limit <LIMIT>            Page size limit
+      --order-id <ORDER_ID>      Order ID filter
+      --tx-hash <TX_HASH>        Transaction hash — when present, queries order detail instead of list
+      --uop-hash <UOP_HASH>      User operation hash filter
+  -h, --help                     Print help
+\n### onchainos wallet contract-call --help
+Call a smart contract (EVM inputData or SOL unsigned tx)
+
+Usage: onchainos wallet contract-call [OPTIONS] --to <TO> --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>
+          Backend service URL (overrides config)
+      --to <TO>
+          Contract address to interact with
+      --chain <CHAIN>
+          Chain ID (e.g. "1" for Ethereum, "501" for Solana, "56" for BSC)
+      --value <VALUE>
+          Native token amount to send with the call (default "0") [default: 0]
+      --input-data <INPUT_DATA>
+          EVM call data (hex-encoded, e.g. "0xa9059cbb...")
+      --unsigned-tx <UNSIGNED_TX>
+          Solana unsigned transaction data (base58)
+      --gas-limit <GAS_LIMIT>
+          Gas limit override (EVM only)
+      --from <FROM>
+          Sender address (optional — defaults to selectedAccountId)
+      --aa-dex-token-addr <AA_DEX_TOKEN_ADDR>
+          AA DEX token contract address (optional)
+      --aa-dex-token-amount <AA_DEX_TOKEN_AMOUNT>
+          AA DEX token amount (optional)
+      --mev-protection
+          Enable MEV protection (supported on Ethereum, BSC, Base, Solana)
+      --jito-unsigned-tx <JITO_UNSIGNED_TX>
+          Jito unsigned transaction data for Solana MEV protection (required when --mev-protection is used on Solana)
+  -h, --help
+          Print help
+\n## onchainos market --help
+Market data: prices, charts, wallet PnL
+
+Usage: onchainos market [OPTIONS] <COMMAND>
+
+Commands:
+  price                       Get token price (by contract address)
+  prices                      Get prices for multiple tokens (POST, batch query)
+  kline                       Get K-line / candlestick data
+  index                       Get index price (aggregated from multiple sources)
+  portfolio-supported-chains  Get supported chains for portfolio PnL endpoints
+  portfolio-overview          Get wallet portfolio overview: realized/unrealized PnL, win rate, trading stats
+  portfolio-dex-history       Get wallet DEX transaction history (paginated)
+  portfolio-recent-pnl        Get recent token PnL records for a wallet (paginated)
+  portfolio-token-pnl         Get latest PnL snapshot for a specific token in a wallet
+  help                        Print this message or the help of the given subcommand(s)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos market price --help
+Get token price (by contract address)
+
+Usage: onchainos market price [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain (e.g. ethereum, solana, xlayer)
+  -h, --help                 Print help
+\n### onchainos market prices --help
+Get prices for multiple tokens (POST, batch query)
+
+Usage: onchainos market prices [OPTIONS] --tokens <TOKENS>
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --tokens <TOKENS>      Comma-separated chainIndex:address pairs (e.g. "1:0xeee...,501:1111...")
+      --chain <CHAIN>        Default chain if not specified per token
+  -h, --help                 Print help
+\n### onchainos market kline --help
+Get K-line / candlestick data
+
+Usage: onchainos market kline [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --bar <BAR>            Bar size: 1s, 1m, 5m, 15m, 30m, 1H, 4H, 1D, 1W, etc [default: 1H]
+      --limit <LIMIT>        Number of data points (max 299) [default: 100]
+      --chain <CHAIN>        Chain
+  -h, --help                 Print help
+\n### onchainos market index --help
+Get index price (aggregated from multiple sources)
+
+Usage: onchainos market index [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address (empty string for native token)
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain
+  -h, --help                 Print help
+\n### onchainos market portfolio-supported-chains --help
+Get supported chains for portfolio PnL endpoints
+
+Usage: onchainos market portfolio-supported-chains [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos market portfolio-overview --help
+Get wallet portfolio overview: realized/unrealized PnL, win rate, trading stats
+
+Usage: onchainos market portfolio-overview [OPTIONS] --address <ADDRESS> --chain <CHAIN>
+
+Options:
+      --address <ADDRESS>        Wallet address
+      --base-url <BASE_URL>      Backend service URL (overrides config)
+      --chain <CHAIN>            Chain name or ID (e.g. ethereum, solana, xlayer)
+      --time-frame <TIME_FRAME>  Time frame: 1=1D, 2=3D, 3=7D, 4=1M, 5=3M (default: 4 = 1M) [default: 4]
+  -h, --help                     Print help
+\n### onchainos market portfolio-dex-history --help
+Get wallet DEX transaction history (paginated)
+
+Usage: onchainos market portfolio-dex-history [OPTIONS] --address <ADDRESS> --chain <CHAIN> --begin <BEGIN> --end <END>
+
+Options:
+      --address <ADDRESS>    Wallet address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain name or ID (e.g. ethereum, solana, xlayer)
+      --begin <BEGIN>        Start timestamp (milliseconds)
+      --end <END>            End timestamp (milliseconds)
+      --limit <LIMIT>        Page size (1-100, default 20)
+      --cursor <CURSOR>      Pagination cursor from previous response
+      --token <TOKEN>        Filter by token contract address
+      --tx-type <TX_TYPE>    Transaction type: 1=BUY, 2=SELL, 3=Transfer In, 4=Transfer Out (comma-separated)
+  -h, --help                 Print help
+\n### onchainos market portfolio-recent-pnl --help
+Get recent token PnL records for a wallet (paginated)
+
+Usage: onchainos market portfolio-recent-pnl [OPTIONS] --address <ADDRESS> --chain <CHAIN>
+
+Options:
+      --address <ADDRESS>    Wallet address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain name or ID (e.g. ethereum, solana, xlayer)
+      --limit <LIMIT>        Page size (1-100, default 20)
+      --cursor <CURSOR>      Pagination cursor from previous response
+  -h, --help                 Print help
+\n### onchainos market portfolio-token-pnl --help
+Get latest PnL snapshot for a specific token in a wallet
+
+Usage: onchainos market portfolio-token-pnl [OPTIONS] --address <ADDRESS> --chain <CHAIN> --token <TOKEN>
+
+Options:
+      --address <ADDRESS>    Wallet address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain name or ID (e.g. ethereum, solana, xlayer)
+      --token <TOKEN>        Token contract address
+  -h, --help                 Print help
+\n## onchainos signal --help
+Smart money / whale / KOL signal tracking
+
+Usage: onchainos signal [OPTIONS] <COMMAND>
+
+Commands:
+  chains  Get supported chains for market signals
+  list    Get latest signal list (smart money / KOL / whale activity)
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos signal chains --help
+Get supported chains for market signals
+
+Usage: onchainos signal chains [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos signal list --help
+Get latest signal list (smart money / KOL / whale activity)
+
+Usage: onchainos signal list [OPTIONS] --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>
+          Backend service URL (overrides config)
+      --chain <CHAIN>
+          Chain (e.g. ethereum, solana, base). Required
+      --wallet-type <WALLET_TYPE>
+          Wallet type filter: 1=Smart Money, 2=KOL/Influencer, 3=Whales (comma-separated, e.g. "1,2")
+      --min-amount-usd <MIN_AMOUNT_USD>
+          Minimum transaction amount in USD
+      --max-amount-usd <MAX_AMOUNT_USD>
+          Maximum transaction amount in USD
+      --min-address-count <MIN_ADDRESS_COUNT>
+          Minimum triggering wallet address count
+      --max-address-count <MAX_ADDRESS_COUNT>
+          Maximum triggering wallet address count
+      --token-address <TOKEN_ADDRESS>
+          Token contract address (filter signals for a specific token)
+      --min-market-cap-usd <MIN_MARKET_CAP_USD>
+          Minimum token market cap in USD
+      --max-market-cap-usd <MAX_MARKET_CAP_USD>
+          Maximum token market cap in USD
+      --min-liquidity-usd <MIN_LIQUIDITY_USD>
+          Minimum token liquidity in USD
+      --max-liquidity-usd <MAX_LIQUIDITY_USD>
+          Maximum token liquidity in USD
+  -h, --help
+          Print help
+\n## onchainos swap --help
+DEX swap
+
+Usage: onchainos swap [OPTIONS] <COMMAND>
+
+Commands:
+  quote      Get swap quote (read-only price estimate)
+  swap       Get swap transaction data (quote → sign → broadcast)
+  approve    Get ERC-20 approval transaction data
+  chains     Get supported chains for DEX aggregator
+  liquidity  Get available liquidity sources on a chain
+  help       Print this message or the help of the given subcommand(s)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos swap quote --help
+Get swap quote (read-only price estimate)
+
+Usage: onchainos swap quote [OPTIONS] --from <FROM> --to <TO> --amount <AMOUNT> --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>    Backend service URL (overrides config)
+      --from <FROM>            Source token contract address
+      --to <TO>                Destination token contract address
+      --amount <AMOUNT>        Amount in minimal units (wei/lamports)
+      --chain <CHAIN>          Chain (e.g. ethereum, solana, xlayer)
+      --swap-mode <SWAP_MODE>  Swap mode: exactIn or exactOut [default: exactIn]
+  -h, --help                   Print help
+\n### onchainos swap swap --help
+Get swap transaction data (quote → sign → broadcast)
+
+Usage: onchainos swap swap [OPTIONS] --from <FROM> --to <TO> --amount <AMOUNT> --chain <CHAIN> --wallet <WALLET>
+
+Options:
+      --base-url <BASE_URL>
+          Backend service URL (overrides config)
+      --from <FROM>
+          Source token contract address
+      --to <TO>
+          Destination token contract address
+      --amount <AMOUNT>
+          Amount in minimal units
+      --chain <CHAIN>
+          Chain
+      --slippage <SLIPPAGE>
+          Slippage tolerance in percent (e.g. "1" for 1%). Omit to use autoSlippage
+      --wallet <WALLET>
+          User wallet address
+      --gas-level <GAS_LEVEL>
+          Gas priority: slow, average, fast (default: average) [default: average]
+      --swap-mode <SWAP_MODE>
+          Swap mode: exactIn or exactOut [default: exactIn]
+      --tips <TIPS>
+          Jito tips in SOL for Solana MEV protection (range: 0.0000000001–2). Response includes signatureData for jitoCalldata
+      --max-auto-slippage <MAX_AUTO_SLIPPAGE>
+          Max auto slippage percent cap when autoSlippage is enabled (e.g. "0.5" for 0.5%)
+  -h, --help
+          Print help
+\n### onchainos swap approve --help
+Get ERC-20 approval transaction data
+
+Usage: onchainos swap approve [OPTIONS] --token <TOKEN> --amount <AMOUNT> --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --token <TOKEN>        Token contract address to approve
+      --amount <AMOUNT>      Approval amount in minimal units
+      --chain <CHAIN>        Chain
+  -h, --help                 Print help
+\n### onchainos swap chains --help
+Get supported chains for DEX aggregator
+
+Usage: onchainos swap chains [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos swap liquidity --help
+Get available liquidity sources on a chain
+
+Usage: onchainos swap liquidity [OPTIONS] --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain
+  -h, --help                 Print help
+\n## onchainos token --help
+Token information
+
+Usage: onchainos token [OPTIONS] <COMMAND>
+
+Commands:
+  search         Search for tokens by name, symbol, or address
+  info           Get token basic info (name, symbol, decimals, logo)
+  holders        Get token holder distribution (top 100)
+  trending       Get trending / top tokens
+  price-info     Get detailed price info (price, market cap, liquidity, volume, 24h change)
+  liquidity      Get top 5 liquidity pools for a token
+  hot-tokens     Get hot token list ranked by trending score or X mentions (max 100 results)
+  advanced-info  Get advanced token info (risk, creator, dev stats, holder concentration)
+  top-trader     Get top traders (profit addresses) for a token
+  trades         Get token trade history on DEX, with optional tag and wallet filters
+  help           Print this message or the help of the given subcommand(s)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos token search --help
+Search for tokens by name, symbol, or address
+
+Usage: onchainos token search [OPTIONS] --query <QUERY>
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --query <QUERY>        Search keyword (name, symbol, or contract address)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+      --chains <CHAINS>      Chains to search (comma-separated, e.g. "ethereum,solana"). Defaults to global --chain if set, otherwise "1,501"
+  -h, --help                 Print help
+\n### onchainos token info --help
+Get token basic info (name, symbol, decimals, logo)
+
+Usage: onchainos token info [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain
+  -h, --help                 Print help
+\n### onchainos token holders --help
+Get token holder distribution (top 100)
+
+Usage: onchainos token holders [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>        Token contract address
+      --base-url <BASE_URL>      Backend service URL (overrides config)
+      --chain <CHAIN>            Chain
+      --tag-filter <TAG_FILTER>  Filter by holder tag: 1=KOL, 2=Developer, 3=Smart Money, 4=Whale, 5=Fresh Wallet, 6=Insider, 7=Sniper, 8=Suspicious Phishing, 9=Bundler
+  -h, --help                     Print help
+\n### onchainos token trending --help
+Get trending / top tokens
+
+Usage: onchainos token trending [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>      Backend service URL (overrides config)
+      --chains <CHAINS>          Chains (comma-separated). Defaults to global --chain if set, otherwise "1,501"
+      --chain <CHAIN>            Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+      --sort-by <SORT_BY>        Sort by: 2=price change, 5=volume, 6=market cap [default: 5]
+      --time-frame <TIME_FRAME>  Time frame: 1=5min, 2=1h, 3=4h, 4=24h [default: 4]
+  -h, --help                     Print help
+\n### onchainos token price-info --help
+Get detailed price info (price, market cap, liquidity, volume, 24h change)
+
+Usage: onchainos token price-info [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain
+  -h, --help                 Print help
+\n### onchainos token liquidity --help
+Get top 5 liquidity pools for a token
+
+Usage: onchainos token liquidity [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain (e.g. ethereum, base, bsc)
+  -h, --help                 Print help
+\n### onchainos token hot-tokens --help
+Get hot token list ranked by trending score or X mentions (max 100 results)
+
+Usage: onchainos token hot-tokens [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>
+          Backend service URL (overrides config)
+      --ranking-type <RANKING_TYPE>
+          Ranking type: 4=Trending (token score), 5=Xmentioned (Twitter mentions) [default: 4]
+      --chain <CHAIN>
+          Chain filter (e.g. ethereum, solana). Default: all chains
+      --rank-by <RANK_BY>
+          Sort field: 1=price, 2=price change, 3=txs, 4=unique traders, 5=volume, 6=market cap, 7=liquidity, 8=created time, 9=OKX search count, 10=holders, 11=mention count, 12=social score, 14=net inflow, 15=token score
+      --time-frame <TIME_FRAME>
+          Time frame: 1=5min, 2=1h, 3=4h, 4=24h
+      --risk-filter <RISK_FILTER>
+          Hide risky tokens (true/false, default: true)
+      --stable-token-filter <STABLE_TOKEN_FILTER>
+          Filter stable coins (true/false, default: true)
+      --project-id <PROJECT_ID>
+          Protocol ID filter, comma-separated (e.g. 120596 for Pump.fun)
+      --price-change-min <PRICE_CHANGE_MIN>
+          Min price change percent (can be negative, e.g. -5)
+      --price-change-max <PRICE_CHANGE_MAX>
+          Max price change percent (can be negative, e.g. -5 for losers)
+      --volume-min <VOLUME_MIN>
+          Min volume (USD)
+      --volume-max <VOLUME_MAX>
+          Max volume (USD)
+      --market-cap-min <MARKET_CAP_MIN>
+          Min market cap (USD)
+      --market-cap-max <MARKET_CAP_MAX>
+          Max market cap (USD)
+      --liquidity-min <LIQUIDITY_MIN>
+          Min liquidity (USD)
+      --liquidity-max <LIQUIDITY_MAX>
+          Max liquidity (USD)
+      --transaction-min <TRANSACTION_MIN>
+          Min transaction count (tradeAmount)
+      --transaction-max <TRANSACTION_MAX>
+          Max transaction count (tradeAmount)
+      --txs-min <TXS_MIN>
+          Min txs count
+      --txs-max <TXS_MAX>
+          Max txs count
+      --unique-trader-min <UNIQUE_TRADER_MIN>
+          Min unique traders
+      --unique-trader-max <UNIQUE_TRADER_MAX>
+          Max unique traders
+      --holders-min <HOLDERS_MIN>
+          Min holders
+      --holders-max <HOLDERS_MAX>
+          Max holders
+      --inflow-min <INFLOW_MIN>
+          Min net inflow USD
+      --inflow-max <INFLOW_MAX>
+          Max net inflow USD
+      --fdv-min <FDV_MIN>
+          Min FDV (USD)
+      --fdv-max <FDV_MAX>
+          Max FDV (USD)
+      --mentioned-count-min <MENTIONED_COUNT_MIN>
+          Min mention count (for Xmentioned ranking)
+      --mentioned-count-max <MENTIONED_COUNT_MAX>
+          Max mention count
+      --social-score-min <SOCIAL_SCORE_MIN>
+          Min social score
+      --social-score-max <SOCIAL_SCORE_MAX>
+          Max social score
+      --top10-hold-percent-min <TOP10_HOLD_PERCENT_MIN>
+          Min top-10 holder percent
+      --top10-hold-percent-max <TOP10_HOLD_PERCENT_MAX>
+          Max top-10 holder percent
+      --dev-hold-percent-min <DEV_HOLD_PERCENT_MIN>
+          Min dev hold percent
+      --dev-hold-percent-max <DEV_HOLD_PERCENT_MAX>
+          Max dev hold percent
+      --bundle-hold-percent-min <BUNDLE_HOLD_PERCENT_MIN>
+          Min bundle hold percent
+      --bundle-hold-percent-max <BUNDLE_HOLD_PERCENT_MAX>
+          Max bundle hold percent
+      --suspicious-hold-percent-min <SUSPICIOUS_HOLD_PERCENT_MIN>
+          Min suspicious hold percent
+      --suspicious-hold-percent-max <SUSPICIOUS_HOLD_PERCENT_MAX>
+          Max suspicious hold percent
+      --is-lp-burnt <IS_LP_BURNT>
+          LP burned filter (true/false, default: true)
+      --is-mint <IS_MINT>
+          Mintable filter (true/false, default: true)
+      --is-freeze <IS_FREEZE>
+          Freeze filter (true/false, default: true)
+  -h, --help
+          Print help
+\n### onchainos token advanced-info --help
+Get advanced token info (risk, creator, dev stats, holder concentration)
+
+Usage: onchainos token advanced-info [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain
+  -h, --help                 Print help
+\n### onchainos token top-trader --help
+Get top traders (profit addresses) for a token
+
+Usage: onchainos token top-trader [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>        Token contract address
+      --base-url <BASE_URL>      Backend service URL (overrides config)
+      --chain <CHAIN>            Chain
+      --tag-filter <TAG_FILTER>  Filter by trader tag: 1=KOL, 2=Developer, 3=Smart Money, 4=Whale, 5=Fresh Wallet, 6=Insider, 7=Sniper, 8=Suspicious Phishing, 9=Bundler
+  -h, --help                     Print help
+\n### onchainos token trades --help
+Get token trade history on DEX, with optional tag and wallet filters
+
+Usage: onchainos token trades [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>              Token contract address
+      --base-url <BASE_URL>            Backend service URL (overrides config)
+      --chain <CHAIN>                  Chain
+      --limit <LIMIT>                  Number of trades (max 500) [default: 100]
+      --tag-filter <TAG_FILTER>        Filter by trader tag: 1=KOL, 2=Developer, 3=Smart Money, 4=Whale, 5=Fresh Wallet, 6=Insider, 7=Sniper, 8=Suspicious Phishing, 9=Bundler
+      --wallet-filter <WALLET_FILTER>  Filter by wallet address (comma-separated, max 10)
+  -h, --help                           Print help
+\n## onchainos memepump --help
+Meme / pump.fun token scanning and analysis
+
+Usage: onchainos memepump [OPTIONS] <COMMAND>
+
+Commands:
+  chains             Get supported chains and protocols for Meme Pump
+  tokens             Get Meme Pump token list (filtered)
+  token-details      Get Meme Pump token details
+  token-dev-info     Get Meme Pump token developer info
+  similar-tokens     Get similar tokens for a Meme Pump token
+  token-bundle-info  Get Meme Pump token bundle (bundler/sniper) info
+  aped-wallet        Get Meme Pump aped (co-invested) wallet data
+  help               Print this message or the help of the given subcommand(s)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos memepump chains --help
+Get supported chains and protocols for Meme Pump
+
+Usage: onchainos memepump chains [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos memepump tokens --help
+Get Meme Pump token list (filtered)
+
+Usage: onchainos memepump tokens [OPTIONS] --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>
+          Backend service URL (overrides config)
+      --chain <CHAIN>
+          Chain (e.g. solana, bsc). Required
+      --stage <STAGE>
+          Token stage: NEW, MIGRATING, or MIGRATED (default: NEW) [default: NEW]
+      --wallet-address <WALLET_ADDRESS>
+          Wallet address for position-specific data
+      --protocol-id-list <PROTOCOL_ID_LIST>
+          Comma-separated protocol IDs to filter tokens
+      --quote-token-address-list <QUOTE_TOKEN_ADDRESS_LIST>
+          Comma-separated quote token addresses
+      --min-top10-holdings-percent <MIN_TOP10_HOLDINGS_PERCENT>
+          Minimum top 10 holders percentage (0-100)
+      --max-top10-holdings-percent <MAX_TOP10_HOLDINGS_PERCENT>
+          Maximum top 10 holders percentage (0-100)
+      --min-dev-holdings-percent <MIN_DEV_HOLDINGS_PERCENT>
+          Minimum developer holdings percentage
+      --max-dev-holdings-percent <MAX_DEV_HOLDINGS_PERCENT>
+          Maximum developer holdings percentage
+      --min-insiders-percent <MIN_INSIDERS_PERCENT>
+          Minimum insider wallet percentage
+      --max-insiders-percent <MAX_INSIDERS_PERCENT>
+          Maximum insider wallet percentage
+      --min-bundlers-percent <MIN_BUNDLERS_PERCENT>
+          Minimum bundler wallet percentage
+      --max-bundlers-percent <MAX_BUNDLERS_PERCENT>
+          Maximum bundler wallet percentage
+      --min-snipers-percent <MIN_SNIPERS_PERCENT>
+          Minimum sniper wallet percentage
+      --max-snipers-percent <MAX_SNIPERS_PERCENT>
+          Maximum sniper wallet percentage
+      --min-fresh-wallets-percent <MIN_FRESH_WALLETS_PERCENT>
+          Minimum newly-created wallet percentage
+      --max-fresh-wallets-percent <MAX_FRESH_WALLETS_PERCENT>
+          Maximum newly-created wallet percentage
+      --min-suspected-phishing-wallet-percent <MIN_SUSPECTED_PHISHING_WALLET_PERCENT>
+          Minimum phishing wallet percentage
+      --max-suspected-phishing-wallet-percent <MAX_SUSPECTED_PHISHING_WALLET_PERCENT>
+          Maximum phishing wallet percentage
+      --min-bot-traders <MIN_BOT_TRADERS>
+          Minimum bot trader wallet count
+      --max-bot-traders <MAX_BOT_TRADERS>
+          Maximum bot trader wallet count
+      --min-dev-migrated <MIN_DEV_MIGRATED>
+          Minimum tokens migrated by developer
+      --max-dev-migrated <MAX_DEV_MIGRATED>
+          Maximum tokens migrated by developer
+      --min-market-cap <MIN_MARKET_CAP>
+          Minimum market cap in USD
+      --max-market-cap <MAX_MARKET_CAP>
+          Maximum market cap in USD
+      --min-volume <MIN_VOLUME>
+          Minimum 24h volume in USD
+      --max-volume <MAX_VOLUME>
+          Maximum 24h volume in USD
+      --min-tx-count <MIN_TX_COUNT>
+          Minimum transaction count
+      --max-tx-count <MAX_TX_COUNT>
+          Maximum transaction count
+      --min-bonding-percent <MIN_BONDING_PERCENT>
+          Minimum bonding curve completion (0-100)
+      --max-bonding-percent <MAX_BONDING_PERCENT>
+          Maximum bonding curve completion (0-100)
+      --min-holders <MIN_HOLDERS>
+          Minimum unique holder count
+      --max-holders <MAX_HOLDERS>
+          Maximum unique holder count
+      --min-token-age <MIN_TOKEN_AGE>
+          Minimum token age in minutes
+      --max-token-age <MAX_TOKEN_AGE>
+          Maximum token age in minutes
+      --min-buy-tx-count <MIN_BUY_TX_COUNT>
+          Minimum buy transactions (last 1 hour)
+      --max-buy-tx-count <MAX_BUY_TX_COUNT>
+          Maximum buy transactions (last 1 hour)
+      --min-sell-tx-count <MIN_SELL_TX_COUNT>
+          Minimum sell transactions (last 1 hour)
+      --max-sell-tx-count <MAX_SELL_TX_COUNT>
+          Maximum sell transactions (last 1 hour)
+      --min-token-symbol-length <MIN_TOKEN_SYMBOL_LENGTH>
+          Minimum ticker symbol length
+      --max-token-symbol-length <MAX_TOKEN_SYMBOL_LENGTH>
+          Maximum ticker symbol length
+      --has-at-least-one-social-link <HAS_AT_LEAST_ONE_SOCIAL_LINK>
+          Require at least one social media link (true/false)
+      --has-x <HAS_X>
+          Require X (Twitter) link (true/false)
+      --has-telegram <HAS_TELEGRAM>
+          Require Telegram link (true/false)
+      --has-website <HAS_WEBSITE>
+          Require website link (true/false)
+      --website-type-list <WEBSITE_TYPE_LIST>
+          Website types: 0=official, 1=YouTube, 2=Twitch, etc
+      --dex-screener-paid <DEX_SCREENER_PAID>
+          Filter by DexScreener promotion status (true/false)
+      --live-on-pump-fun <LIVE_ON_PUMP_FUN>
+          Filter by PumpFun live stream status (true/false)
+      --dev-sell-all <DEV_SELL_ALL>
+          Filter by developer liquidation status (true/false)
+      --dev-still-holding <DEV_STILL_HOLDING>
+          Filter by developer holding status (true/false)
+      --community-takeover <COMMUNITY_TAKEOVER>
+          Filter by community takeover status (true/false)
+      --bags-fee-claimed <BAGS_FEE_CLAIMED>
+          Filter by fee claim status (true/false)
+      --min-fees-native <MIN_FEES_NATIVE>
+          Minimum fees in native currency
+      --max-fees-native <MAX_FEES_NATIVE>
+          Maximum fees in native currency
+      --keywords-include <KEYWORDS_INCLUDE>
+          Include tokens matching keyword (case-insensitive)
+      --keywords-exclude <KEYWORDS_EXCLUDE>
+          Exclude tokens matching keyword (case-insensitive)
+  -h, --help
+          Print help
+\n### onchainos memepump token-details --help
+Get Meme Pump token details
+
+Usage: onchainos memepump token-details [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain (e.g. solana, bsc)
+      --wallet <WALLET>      User wallet address (for position and P&L data)
+  -h, --help                 Print help
+\n### onchainos memepump token-dev-info --help
+Get Meme Pump token developer info
+
+Usage: onchainos memepump token-dev-info [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain (e.g. solana, bsc)
+  -h, --help                 Print help
+\n### onchainos memepump similar-tokens --help
+Get similar tokens for a Meme Pump token
+
+Usage: onchainos memepump similar-tokens [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain (e.g. solana, bsc)
+  -h, --help                 Print help
+\n### onchainos memepump token-bundle-info --help
+Get Meme Pump token bundle (bundler/sniper) info
+
+Usage: onchainos memepump token-bundle-info [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain (e.g. solana, bsc)
+  -h, --help                 Print help
+\n### onchainos memepump aped-wallet --help
+Get Meme Pump aped (co-invested) wallet data
+
+Usage: onchainos memepump aped-wallet [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Token contract address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain (e.g. solana, bsc)
+      --wallet <WALLET>      User wallet address (to highlight if present in aped wallets)
+  -h, --help                 Print help
+\n## onchainos gateway --help
+On-chain gateway
+
+Usage: onchainos gateway [OPTIONS] <COMMAND>
+
+Commands:
+  gas        Get current gas prices for a chain
+  gas-limit  Estimate gas limit for a transaction
+  simulate   Simulate a transaction (dry-run)
+  broadcast  Broadcast a signed transaction
+  orders     Track broadcast order status
+  chains     Get supported chains for gateway
+  help       Print this message or the help of the given subcommand(s)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos gateway gas --help
+Get current gas prices for a chain
+
+Usage: onchainos gateway gas [OPTIONS] --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain (e.g. ethereum, solana, xlayer)
+  -h, --help                 Print help
+\n### onchainos gateway gas-limit --help
+Estimate gas limit for a transaction
+
+Usage: onchainos gateway gas-limit [OPTIONS] --from <FROM> --to <TO> --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --from <FROM>          Sender address
+      --to <TO>              Recipient / contract address
+      --amount <AMOUNT>      Transfer value in minimal units (default "0") [default: 0]
+      --data <DATA>          Encoded calldata (hex, for contract interactions)
+      --chain <CHAIN>        Chain
+  -h, --help                 Print help
+\n### onchainos gateway simulate --help
+Simulate a transaction (dry-run)
+
+Usage: onchainos gateway simulate [OPTIONS] --from <FROM> --to <TO> --data <DATA> --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --from <FROM>          Sender address
+      --to <TO>              Recipient / contract address
+      --amount <AMOUNT>      Transfer value in minimal units [default: 0]
+      --data <DATA>          Encoded calldata (hex)
+      --chain <CHAIN>        Chain
+  -h, --help                 Print help
+\n### onchainos gateway broadcast --help
+Broadcast a signed transaction
+
+Usage: onchainos gateway broadcast [OPTIONS] --signed-tx <SIGNED_TX> --address <ADDRESS> --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>    Backend service URL (overrides config)
+      --signed-tx <SIGNED_TX>  Fully signed transaction (hex for EVM, base58 for Solana)
+      --address <ADDRESS>      Sender wallet address
+      --chain <CHAIN>          Chain
+      --mev-protection         Enable MEV protection (supported on Base and other EVM chains)
+  -h, --help                   Print help
+\n### onchainos gateway orders --help
+Track broadcast order status
+
+Usage: onchainos gateway orders [OPTIONS] --address <ADDRESS> --chain <CHAIN>
+
+Options:
+      --address <ADDRESS>    Wallet address
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain
+      --order-id <ORDER_ID>  Specific order ID (from broadcast response)
+  -h, --help                 Print help
+\n### onchainos gateway chains --help
+Get supported chains for gateway
+
+Usage: onchainos gateway chains [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n## onchainos security --help
+Security scanning (tx-scan, token-scan, dapp-scan, sig-scan)
+
+Usage: onchainos security [OPTIONS] <COMMAND>
+
+Commands:
+  token-scan  Batch token security scan — detect honeypots, high tax, mint risks. Three input modes: 1. --tokens "chainId:addr,..."   — explicit token list (up to 50) 2. --address <wallet_addr>       — scan all tokens held at a wallet address 3. (no flags)                    — scan tokens of the logged-in agentic wallet
+  dapp-scan   DApp / URL security scan — detect phishing sites, blacklisted domains
+  tx-scan     Transaction pre-execution security scan (EVM & Solana)
+  approvals   Query token approval / permit2 authorizations
+  sig-scan    Message signature security scan — detect phishing signatures (EIP-712, personal_sign)
+  help        Print this message or the help of the given subcommand(s)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos security token-scan --help
+Batch token security scan — detect honeypots, high tax, mint risks. Three input modes: 1. --tokens "chainId:addr,..."   — explicit token list (up to 50) 2. --address <wallet_addr>       — scan all tokens held at a wallet address 3. (no flags)                    — scan tokens of the logged-in agentic wallet
+
+Usage: onchainos security token-scan [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --tokens <TOKENS>      Explicit token list: chainId:contractAddress, comma-separated (up to 10). Mutually exclusive with --address
+      --address <ADDRESS>    Wallet address whose token holdings will be scanned. Mutually exclusive with --tokens
+      --chain <CHAIN>        Chain name or ID filter used with --address or logged-in wallet mode (e.g. ethereum, solana, xlayer, 1, 501, 196)
+  -h, --help                 Print help
+\n### onchainos security dapp-scan --help
+DApp / URL security scan — detect phishing sites, blacklisted domains
+
+Usage: onchainos security dapp-scan [OPTIONS] --domain <DOMAIN>
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --domain <DOMAIN>      Full URL or domain to check
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos security tx-scan --help
+Transaction pre-execution security scan (EVM & Solana)
+
+Usage: onchainos security tx-scan [OPTIONS] --from <FROM> --chain <CHAIN>
+
+Options:
+      --base-url <BASE_URL>          Backend service URL (overrides config)
+      --from <FROM>                  Sender address (0x hex for EVM, Base58 for Solana)
+      --to <TO>                      Target address (EVM only)
+      --chain <CHAIN>                Chain name or ID (e.g. ethereum, 1, solana, 501)
+      --data <DATA>                  Transaction calldata, hex-encoded (EVM only)
+      --value <VALUE>                Transaction value in wei, hex string (EVM only)
+      --gas <GAS>                    Gas limit (EVM only)
+      --gas-price <GAS_PRICE>        Gas price (EVM only)
+      --encoding <ENCODING>          Encoding format: base58 or base64 (Solana only)
+      --transactions <TRANSACTIONS>  Transaction payloads, comma-separated (Solana only)
+  -h, --help                         Print help
+\n### onchainos security approvals --help
+Query token approval / permit2 authorizations
+
+Usage: onchainos security approvals [OPTIONS] --address <ADDRESS>
+
+Options:
+      --address <ADDRESS>    Wallet address to query
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Comma-separated chain names or indexes (e.g. "ethereum,base" or "1,8453")
+      --limit <LIMIT>        Number of results per page (default: 20) [default: 20]
+      --cursor <CURSOR>      Pagination cursor from previous response
+  -h, --help                 Print help
+\n### onchainos security sig-scan --help
+Message signature security scan — detect phishing signatures (EIP-712, personal_sign)
+
+Usage: onchainos security sig-scan [OPTIONS] --from <FROM> --chain <CHAIN> --sig-method <SIG_METHOD> --message <MESSAGE>
+
+Options:
+      --base-url <BASE_URL>      Backend service URL (overrides config)
+      --from <FROM>              Signer address (0x hex)
+      --chain <CHAIN>            Chain name or ID (e.g. ethereum, 1, bsc, 56)
+      --sig-method <SIG_METHOD>  Signing method: personal_sign or eth_signTypedData_v4
+      --message <MESSAGE>        Message content or EIP-712 typed data JSON string
+  -h, --help                     Print help
+\n## onchainos portfolio --help
+Wallet portfolio and balances
+
+Usage: onchainos portfolio [OPTIONS] <COMMAND>
+
+Commands:
+  chains          Get supported chains for balance queries
+  total-value     Get total asset value for a wallet address
+  all-balances    Get all token balances for a wallet address
+  token-balances  Get specific token balances for a wallet address
+  help            Print this message or the help of the given subcommand(s)
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos portfolio chains --help
+Get supported chains for balance queries
+
+Usage: onchainos portfolio chains [OPTIONS]
+
+Options:
+      --base-url <BASE_URL>  Backend service URL (overrides config)
+      --chain <CHAIN>        Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+  -h, --help                 Print help
+\n### onchainos portfolio total-value --help
+Get total asset value for a wallet address
+
+Usage: onchainos portfolio total-value [OPTIONS] --address <ADDRESS> --chains <CHAINS>
+
+Options:
+      --address <ADDRESS>            Wallet address
+      --base-url <BASE_URL>          Backend service URL (overrides config)
+      --chain <CHAIN>                Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+      --chains <CHAINS>              Chain IDs or names, comma-separated (e.g. "xlayer,solana,ethereum")
+      --asset-type <ASSET_TYPE>      Asset type: 0=all (default), 1=tokens only, 2=DeFi only
+      --exclude-risk <EXCLUDE_RISK>  Exclude risky tokens (default true). Only ETH/BSC/SOL/BASE [possible values: true, false]
+  -h, --help                         Print help
+\n### onchainos portfolio all-balances --help
+Get all token balances for a wallet address
+
+Usage: onchainos portfolio all-balances [OPTIONS] --address <ADDRESS> --chains <CHAINS>
+
+Options:
+      --address <ADDRESS>            Wallet address
+      --base-url <BASE_URL>          Backend service URL (overrides config)
+      --chain <CHAIN>                Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+      --chains <CHAINS>              Chain IDs or names, comma-separated (e.g. "xlayer,solana,ethereum")
+      --exclude-risk <EXCLUDE_RISK>  Exclude risky tokens: 0=filter out (default), 1=include. Only ETH/BSC/SOL/BASE
+      --filter <FILTER>              Token filter level: 0=default (filters risk/custom/passive tokens), 1=return all tokens Use 1 when you need the full token list including risk tokens (e.g. for security scanning)
+  -h, --help                         Print help
+\n### onchainos portfolio token-balances --help
+Get specific token balances for a wallet address
+
+Usage: onchainos portfolio token-balances [OPTIONS] --address <ADDRESS> --tokens <TOKENS>
+
+Options:
+      --address <ADDRESS>            Wallet address
+      --base-url <BASE_URL>          Backend service URL (overrides config)
+      --chain <CHAIN>                Chain: ethereum, solana, base, bsc, polygon, arbitrum, sui, etc
+      --tokens <TOKENS>              Token list: "chainIndex:tokenAddress" pairs, comma-separated (e.g. "196:,196:0x74b7...") Use empty address for native token (e.g. "196:" for native OKB)
+      --exclude-risk <EXCLUDE_RISK>  Exclude risky tokens: 0=filter out (default), 1=include
+  -h, --help                         Print help
